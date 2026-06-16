@@ -23,23 +23,23 @@ const tabs = [
   { id: 'hardware', name: 'Hardware', icon: Cpu }
 ];
 
-export default function LayerDeepDive() {
+export default function LayerDeepDive({ onNavigateRuntime }) {
   const [activeTab, setActiveTab] = useState('apps');
 
   return (
-    <section id="deepdive" className="py-20 px-4 md:px-8 border-t border-white/5 bg-[#0C0C0C] relative">
+    <section id="deepdive" className="py-10 md:py-14 px-4 md:px-8 border-t border-white/5 bg-[#0C0C0C] relative">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <h2 className="text-3xl md:text-5xl font-bold font-sans tracking-tight text-white uppercase">
+        <div className="text-center max-w-3xl mx-auto mb-8 space-y-2">
+          <h2 className="text-2xl md:text-4xl font-bold font-sans tracking-tight text-white uppercase">
             Layer Deep Dive
           </h2>
-          <p className="text-gray-400 text-lg font-light">
+          <p className="text-gray-400 text-sm md:text-base font-light">
             Go deeper. Select a layer below to discover the exact components, API parameters, compilers, and hardware bindings.
           </p>
         </div>
 
         {/* Tab Headers */}
-        <div className="flex flex-wrap justify-center border-b border-white/10 gap-2 mb-12">
+        <div className="flex flex-wrap justify-center border-b border-white/10 gap-1.5 mb-6">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -48,13 +48,13 @@ export default function LayerDeepDive() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2.5 px-6 py-4 border-b-2 font-medium text-sm md:text-base transition-all ${
+                className={`flex items-center gap-2 px-4 py-2.5 border-b-2 font-medium text-xs md:text-sm transition-all ${
                   isActive
                     ? 'border-[#3DDC84] text-[#3DDC84] bg-white/5'
                     : 'border-transparent text-gray-400 hover:text-white hover:bg-white/5'
                 }`}
               >
-                <Icon size={16} />
+                <Icon size={14} />
                 <span className="font-sans font-semibold tracking-wide">{tab.name}</span>
               </button>
             );
@@ -62,7 +62,7 @@ export default function LayerDeepDive() {
         </div>
 
         {/* Tab Content Display */}
-        <div className="min-h-[480px]">
+        <div className="min-h-[420px]">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}
@@ -70,10 +70,10 @@ export default function LayerDeepDive() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.3 }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch text-left"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch text-left"
             >
               {/* Left Column: Descriptions */}
-              <div className="lg:col-span-5 flex flex-col justify-between p-6 md:p-8 glass-card rounded-2xl border-white/10 shadow-lg">
+              <div className="lg:col-span-5 flex flex-col justify-between p-4 md:p-5 glass-card rounded-2xl border-white/10 shadow-lg">
                 {activeTab === 'apps' && (
                   <div className="space-y-6">
                     <h3 className="text-2xl font-bold text-white font-sans">System & User Applications</h3>
@@ -137,12 +137,12 @@ export default function LayerDeepDive() {
                 )}
 
                 {activeTab === 'runtime' && (
-                  <div className="space-y-6">
+                  <div className="space-y-5">
                     <h3 className="text-2xl font-bold text-white font-sans">Android Runtime (ART)</h3>
                     <p className="text-gray-300 text-sm leading-relaxed font-light">
                       The core engine that executes Android applications. Every app runs in its own process sandbox with its own instance of the ART execution thread.
                     </p>
-                    <div className="space-y-4">
+                    <div className="space-y-3">
                       <div className="p-3 bg-white/5 rounded-lg border border-white/5">
                         <h4 className="text-xs font-mono text-[#3DDC84] font-semibold mb-1">Ahead-Of-Time (AOT) Compiler</h4>
                         <p className="text-xs text-gray-400">Compiles the heaviest application methods directly into machine instructions during idle charge states, improving startup latency.</p>
@@ -152,6 +152,14 @@ export default function LayerDeepDive() {
                         <p className="text-xs text-gray-400">Compiles app code dynamically on the fly as you run it, optimizing memory footprint and profiling hot code paths.</p>
                       </div>
                     </div>
+
+                    <button
+                      onClick={onNavigateRuntime}
+                      className="w-full flex items-center justify-center gap-2 py-3 border border-purple-500/30 bg-purple-500/10 text-purple-300 hover:text-white rounded-xl hover:bg-purple-600/20 transition-all font-sans text-xs font-bold uppercase tracking-wider cursor-pointer mt-1"
+                    >
+                      <Zap size={14} className="text-purple-400 animate-pulse" />
+                      Explore ART/DVM Runtime Sandbox
+                    </button>
                   </div>
                 )}
 
@@ -237,7 +245,7 @@ export default function LayerDeepDive() {
               </div>
 
               {/* Right Column: Interactive Visualizations */}
-              <div className="lg:col-span-7 flex flex-col justify-center items-center p-6 md:p-8 glass-card rounded-2xl border-white/10 shadow-lg relative min-h-[350px]">
+              <div className="lg:col-span-7 flex flex-col justify-center items-center p-4 md:p-5 glass-card rounded-2xl border-white/10 shadow-lg relative min-h-[300px]">
                 {activeTab === 'apps' && (
                   <div className="w-full space-y-6 text-center">
                     <div className="flex justify-around items-center gap-4 py-8">
@@ -274,9 +282,9 @@ export default function LayerDeepDive() {
                 )}
 
                 {activeTab === 'framework' && (
-                  <div className="w-full space-y-6">
+                  <div className="w-full space-y-4">
                     {/* The 8 Managers Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                       {[
                         { name: '1. Activity Manager', desc: 'Manages app screens and lifecycle (App Opened ➔ Minimized ➔ Closed). Tracks running tasks.' },
                         { name: '2. Window Manager', desc: 'Controls layouts. Gives browser window viewport sizes. (Without WMS, NO app UI can show!)' },
@@ -287,7 +295,7 @@ export default function LayerDeepDive() {
                         { name: '7. Telephony Manager', desc: 'Exposes SIM parameters, carrier signal status, networks, and device IMEI numbers.' },
                         { name: '8. View System', desc: 'Exposes UI widgets like Buttons, TextFields, lists, check boxes, and grids.' }
                       ].map((item, index) => (
-                        <div key={index} className="p-3 bg-white/5 border border-white/10 rounded-xl hover:border-cyan-500/30 transition-all text-left">
+                        <div key={index} className="p-2.5 bg-white/5 border border-white/10 rounded-xl hover:border-cyan-500/30 transition-all text-left">
                           <h4 className="font-semibold text-xs text-cyan-400 font-sans">{item.name}</h4>
                           <p className="text-[10px] text-gray-400 mt-1 leading-normal font-light">{item.desc}</p>
                         </div>
@@ -295,7 +303,7 @@ export default function LayerDeepDive() {
                     </div>
 
                     {/* Real Browser Opening Flow */}
-                    <div className="p-4 bg-black/45 border border-white/5 rounded-xl text-left space-y-3">
+                    <div className="p-3 bg-black/45 border border-white/5 rounded-xl text-left space-y-2">
                       <span className="text-[10px] font-mono text-gray-500 uppercase tracking-widest block pb-1.5 border-b border-white/5">
                         Real Browser Opening Flow
                       </span>
@@ -321,8 +329,8 @@ export default function LayerDeepDive() {
                 )}
 
                 {activeTab === 'runtime' && (
-                  <div className="w-full space-y-6">
-                    <div className="flex justify-between items-center bg-black/40 border border-white/5 p-4 rounded-xl">
+                  <div className="w-full space-y-4">
+                    <div className="flex justify-between items-center bg-black/40 border border-white/5 p-3 rounded-xl">
                       <div className="text-center space-y-1">
                         <div className="px-3 py-1 bg-white/5 rounded text-xs font-mono">Kotlin Code</div>
                         <span className="text-[9px] text-gray-500">.kt / .java</span>
@@ -344,12 +352,12 @@ export default function LayerDeepDive() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4 text-center">
-                      <div className="p-4 bg-white/5 border border-white/10 rounded-xl">
+                    <div className="grid grid-cols-2 gap-3 text-center">
+                      <div className="p-3 bg-white/5 border border-white/10 rounded-xl">
                         <h4 className="font-semibold text-xs text-white uppercase tracking-wider">AOT (Ahead-of-Time)</h4>
                         <p className="text-[10px] text-gray-400 mt-2">Compiles code during boot/charging states. Increases install size, but boosts runtime app speed.</p>
                       </div>
-                      <div className="p-4 bg-white/5 border border-white/10 rounded-xl">
+                      <div className="p-3 bg-white/5 border border-white/10 rounded-xl">
                         <h4 className="font-semibold text-xs text-white uppercase tracking-wider">JIT (Just-in-Time)</h4>
                         <p className="text-[10px] text-gray-400 mt-2">Compiles small loops dynamically. Minimizes install disk size, but compiles during application use.</p>
                       </div>
@@ -358,38 +366,38 @@ export default function LayerDeepDive() {
                 )}
 
                 {activeTab === 'native' && (
-                  <div className="w-full space-y-6">
-                    <div className="grid grid-cols-2 gap-4">
+                  <div className="w-full space-y-4">
+                    <div className="grid grid-cols-2 gap-3">
                       {['WebKit Renderer', 'SQLite Database', 'OpenGL Graphics', 'OpenSSL Protocol'].map((lib, index) => (
-                        <div key={index} className="p-4 bg-white/5 border border-white/10 rounded-xl text-left">
-                          <h4 className="font-semibold text-sm text-white">{lib}</h4>
-                          <p className="text-xs text-gray-500 mt-1">Written in high-performance native assembly C/C++ libraries.</p>
+                        <div key={index} className="p-3 bg-white/5 border border-white/10 rounded-xl text-left">
+                          <h4 className="font-semibold text-xs text-white">{lib}</h4>
+                          <p className="text-[10px] text-gray-500 mt-1">Written in high-performance native assembly C/C++ libraries.</p>
                         </div>
                       ))}
                     </div>
-                    <div className="p-4 bg-black/40 border border-white/5 rounded-xl text-left">
-                      <div className="flex items-center gap-2 text-xs font-mono text-gray-500 mb-2 border-b border-white/5 pb-2">
+                    <div className="p-3 bg-black/40 border border-white/5 rounded-xl text-left">
+                      <div className="flex items-center gap-2 text-xs font-mono text-gray-500 mb-2 border-b border-white/5 pb-1.5">
                         <Code size={12} />
                         <span>Native Call Interface (JNI)</span>
                       </div>
-                    <pre className="text-[10px] text-gray-400 font-mono leading-relaxed">
+                      <pre className="text-[10px] text-gray-400 font-mono leading-relaxed">
 {`// Kotlin Native Interface (JNI) declaration
 class SQLiteConnection {
     // Tells the compiler this function is implemented in native C++
     private external fun nativeOpen(path: String, openFlags: Int): Long
 }`}
-                    </pre>
+                      </pre>
                     </div>
                   </div>
                 )}
 
                 {activeTab === 'hal' && (
-                  <div className="w-full space-y-6">
-                    <div className="p-5 bg-white/5 border border-white/10 rounded-2xl flex flex-col gap-4">
+                  <div className="w-full space-y-4">
+                    <div className="p-4 bg-white/5 border border-white/10 rounded-2xl flex flex-col gap-3">
                       <div className="flex items-center justify-between">
-                        <div className="px-3 py-1.5 bg-[#3DDC84]/10 border border-[#3DDC84]/20 rounded text-xs font-mono text-[#3DDC84]">Java System Server</div>
-                        <div className="w-16 h-0.5 bg-gradient-to-r from-emerald-500 to-purple-500" />
-                        <div className="px-3 py-1.5 bg-purple-500/10 border border-purple-500/20 rounded text-xs font-mono text-purple-400">Camera HAL Daemon</div>
+                        <div className="px-2.5 py-1 bg-[#3DDC84]/10 border border-[#3DDC84]/20 rounded text-[11px] font-mono text-[#3DDC84]">Java System Server</div>
+                        <div className="w-12 h-0.5 bg-gradient-to-r from-emerald-500 to-purple-500" />
+                        <div className="px-2.5 py-1 bg-purple-500/10 border border-purple-500/20 rounded text-[11px] font-mono text-purple-400">Camera HAL Daemon</div>
                       </div>
                       <div className="text-center">
                         <span className="text-[10px] text-gray-500 font-mono">
@@ -398,8 +406,8 @@ class SQLiteConnection {
                       </div>
                     </div>
 
-                    <div className="p-4 bg-black/40 border border-white/5 rounded-xl text-left">
-                      <div className="flex items-center gap-2 text-xs font-mono text-gray-500 mb-2 border-b border-white/5 pb-2">
+                    <div className="p-3 bg-black/40 border border-white/5 rounded-xl text-left">
+                      <div className="flex items-center gap-2 text-xs font-mono text-gray-500 mb-2 border-b border-white/5 pb-1.5">
                         <Code size={12} />
                         <span>AIDL Hardware Interface (.aidl)</span>
                       </div>
@@ -416,27 +424,27 @@ interface ICameraDevice {
                 )}
 
                 {activeTab === 'kernel' && (
-                  <div className="w-full space-y-6">
+                  <div className="w-full space-y-4">
                     {/* Visual Binder IPC Flow */}
-                    <div className="p-5 bg-white/5 border border-white/10 rounded-2xl flex flex-col gap-4">
-                      <h4 className="text-xs font-mono text-center text-gray-500">Binder Inter-Process Communication (IPC) Flow</h4>
+                    <div className="p-4 bg-white/5 border border-white/10 rounded-2xl flex flex-col gap-3">
+                      <h4 className="text-[10px] font-mono text-center text-gray-500">Binder Inter-Process Communication (IPC) Flow</h4>
                       <div className="flex items-center justify-between">
-                        <div className="px-2 py-1 bg-white/5 rounded text-[10px] font-mono">Process A (App)</div>
-                        <div className="flex-grow flex flex-col items-center px-2">
-                          <span className="text-[8px] text-pink-400 font-mono">ioctls(/dev/binder)</span>
+                        <div className="px-2 py-0.5 bg-white/5 rounded text-[10px] font-mono">Process A</div>
+                        <div className="flex-grow flex flex-col items-center px-1">
+                          <span className="text-[8px] text-pink-400 font-mono">ioctls</span>
                           <div className="h-0.5 w-full bg-pink-500" />
                         </div>
-                        <div className="px-2 py-1 bg-pink-500/15 border border-pink-500/30 rounded text-[10px] font-mono text-pink-400">Binder Driver</div>
-                        <div className="flex-grow flex flex-col items-center px-2">
-                          <span className="text-[8px] text-pink-400 font-mono">memory mapping</span>
+                        <div className="px-2 py-0.5 bg-pink-500/15 border border-pink-500/30 rounded text-[10px] font-mono text-pink-400">Binder</div>
+                        <div className="flex-grow flex flex-col items-center px-1">
+                          <span className="text-[8px] text-pink-400 font-mono">mmap</span>
                           <div className="h-0.5 w-full bg-pink-500" />
                         </div>
-                        <div className="px-2 py-1 bg-white/5 rounded text-[10px] font-mono">Process B (System)</div>
+                        <div className="px-2 py-0.5 bg-white/5 rounded text-[10px] font-mono">Process B</div>
                       </div>
                     </div>
 
-                    <div className="p-4 bg-black/40 border border-white/5 rounded-xl text-left">
-                      <div className="flex items-center gap-2 text-xs font-mono text-gray-500 mb-2 border-b border-white/5 pb-2">
+                    <div className="p-3 bg-black/40 border border-white/5 rounded-xl text-left">
+                      <div className="flex items-center gap-2 text-xs font-mono text-gray-500 mb-2 border-b border-white/5 pb-1.5">
                         <Code size={12} />
                         <span>Linux dev nodes</span>
                       </div>
@@ -444,39 +452,38 @@ interface ICameraDevice {
 {`$ ls -l /dev/binder
 crw-rw-rw- 1 root system 10, 50 2026-06-13 17:25 /dev/binder
 $ cat /proc/binder/stats
-# Displays ongoing IPC binder queues, threads, and transaction sizes`}
+# Displays ongoing IPC binder queues and threads`}
                       </pre>
                     </div>
                   </div>
                 )}
 
                 {activeTab === 'hardware' && (
-                  <div className="w-full space-y-6">
-                    <div className="grid grid-cols-3 gap-4 text-center">
-                      <div className="p-3 bg-white/5 border border-white/10 rounded-xl">
+                  <div className="w-full space-y-4">
+                    <div className="grid grid-cols-3 gap-2.5 text-center">
+                      <div className="p-2.5 bg-white/5 border border-white/10 rounded-xl">
                         <span className="text-xs font-bold text-white font-sans">Octa-Core CPU</span>
-                        <span className="text-[9px] text-gray-500 block mt-1">ARM Cortex-X4 / A720</span>
+                        <span className="text-[9px] text-gray-500 block mt-1">ARM Cortex-X4</span>
                       </div>
-                      <div className="p-3 bg-white/5 border border-white/10 rounded-xl">
+                      <div className="p-2.5 bg-white/5 border border-white/10 rounded-xl">
                         <span className="text-xs font-bold text-white font-sans">LPDDR5X RAM</span>
-                        <span className="text-[9px] text-gray-500 block mt-1">12GB high-speed memory</span>
+                        <span className="text-[9px] text-gray-500 block mt-1">12GB memory</span>
                       </div>
-                      <div className="p-3 bg-white/5 border border-white/10 rounded-xl">
+                      <div className="p-2.5 bg-white/5 border border-white/10 rounded-xl">
                         <span className="text-xs font-bold text-white font-sans">UFS 4.0 Flash</span>
-                        <span className="text-[9px] text-gray-500 block mt-1">256GB persistent storage</span>
+                        <span className="text-[9px] text-gray-500 block mt-1">256GB storage</span>
                       </div>
                     </div>
 
-                    <div className="p-4 bg-black/40 border border-white/5 rounded-xl text-left">
-                      <div className="flex items-center gap-2 text-xs font-mono text-gray-500 mb-2 border-b border-white/5 pb-2">
+                    <div className="p-3 bg-black/40 border border-white/5 rounded-xl text-left">
+                      <div className="flex items-center gap-2 text-xs font-mono text-gray-500 mb-2 border-b border-white/5 pb-1.5">
                         <Code size={12} />
                         <span>System hardware info</span>
                       </div>
                       <pre className="text-[10px] text-gray-400 font-mono leading-relaxed">
 {`$ cat /proc/cpuinfo
 processor       : 0
-BogoMIPS        : 26.00
-Features        : fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics
+Features        : fp asimd evtstrm aes pmull sha1 sha2 crc32
 CPU architecture: 8 (ARM64)`}
                       </pre>
                     </div>

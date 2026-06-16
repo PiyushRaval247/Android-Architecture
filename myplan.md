@@ -100,10 +100,9 @@ Sections:
 3. Journey of a Button Click
 4. Interactive Device Simulator
 5. Layer Deep Dive
-6. Architecture Playground
-7. Knowledge Quiz
-8. Summary
-9. Footer
+6. Knowledge Quiz
+7. Summary
+8. Footer
 
 ---
 
@@ -475,49 +474,7 @@ Show:
 
 Interactive hardware visualization.
 
----
-
-# SECTION 6: ARCHITECTURE PLAYGROUND
-
-Gamified learning.
-
-Student drags components.
-
-Examples:
-
-Camera
-
-Bluetooth
-
-GPS
-
-Notification Manager
-
-Activity Manager
-
-SQLite
-
-Task:
-
-Drop into correct architecture layer.
-
-Correct answer:
-
-Show success animation.
-
-Wrong answer:
-
-Show hint.
-
-Scoring system:
-
-+10 points
-
-Progress bar.
-
----
-
-# SECTION 7: QUIZ SECTION
+# SECTION 6: QUIZ SECTION
 
 5-10 MCQ Questions
 
@@ -549,7 +506,7 @@ Features:
 
 ---
 
-# SECTION 8: SUMMARY
+# SECTION 7: SUMMARY
 
 Show architecture flow:
 

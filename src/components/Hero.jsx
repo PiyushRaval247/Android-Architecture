@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown, Cpu, Shield, Code, Play } from 'lucide-react';
 
-export default function Hero({ onStartJourney }) {
+export default function Hero({ onStartJourney, onStartRuntime }) {
   const [typedText, setTypedText] = useState('');
   const words = ['Linux Kernel', 'Hardware Abstraction Layer', 'Android Runtime', 'Application Framework', 'Native Libraries'];
   const [wordIndex, setWordIndex] = useState(0);
@@ -36,14 +36,14 @@ export default function Hero({ onStartJourney }) {
   }, [typedText, isDeleting, wordIndex]);
 
   return (
-    <section className="relative min-h-[90vh] flex flex-col items-center justify-center px-4 md:px-8 bg-grid-lines overflow-hidden py-12 md:py-20">
+    <section className="relative min-h-[75vh] md:min-h-[80vh] flex flex-col items-center justify-center px-4 md:px-8 bg-grid-lines overflow-hidden py-8 md:py-14">
       {/* Background Decorative Circles */}
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#3DDC84] opacity-[0.03] rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-purple-600 opacity-[0.03] rounded-full blur-[100px] pointer-events-none" />
 
-      <div className="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div className="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* Text Area */}
-        <div className="lg:col-span-7 text-left space-y-6 flex flex-col justify-center">
+        <div className="lg:col-span-7 text-left space-y-4 flex flex-col justify-center">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -58,7 +58,7 @@ export default function Hero({ onStartJourney }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-5xl md:text-7xl font-extrabold tracking-tight font-sans text-white uppercase leading-none"
+            className="text-4xl md:text-6xl font-extrabold tracking-tight font-sans text-white uppercase leading-none"
           >
             Android <br />
             <span className="text-grad-android">Architecture</span>
@@ -68,7 +68,7 @@ export default function Hero({ onStartJourney }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-lg md:text-xl text-gray-300 max-w-xl font-light"
+            className="text-base md:text-lg text-gray-300 max-w-xl font-light"
           >
             Understand the inner workings of the world's most popular operating system. Trace actions from click to hardware through interactive animations.
           </motion.p>
@@ -98,11 +98,18 @@ export default function Hero({ onStartJourney }) {
               <Play size={18} fill="black" className="group-hover:translate-x-0.5 transition-transform" />
               Start Journey
             </button>
+            <button
+              onClick={onStartRuntime}
+              className="flex items-center gap-3 px-8 py-4 border border-purple-500/30 bg-purple-600/10 hover:bg-purple-600/20 text-purple-300 font-semibold rounded-xl hover:scale-105 active:scale-95 transition-all shadow-lg shadow-purple-500/5 font-sans"
+            >
+              <Cpu size={18} className="text-purple-400" />
+              ART/DVM Runtime
+            </button>
             <a
-              href="#playground"
+              href="#simulator"
               className="flex items-center gap-3 px-8 py-4 glass-card text-white font-medium rounded-xl hover:bg-white/5 transition-all hover:border-[#3DDC84]/40 hover:scale-105 active:scale-95 font-sans"
             >
-              Playground
+              Simulator
             </a>
           </motion.div>
 
@@ -111,7 +118,7 @@ export default function Hero({ onStartJourney }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.5 }}
-            className="grid grid-cols-3 gap-4 pt-8 border-t border-white/5 max-w-lg"
+            className="grid grid-cols-3 gap-4 pt-4 border-t border-white/5 max-w-lg"
           >
             <div className="flex flex-col">
               <span className="text-2xl font-bold text-white">7+</span>
@@ -123,18 +130,18 @@ export default function Hero({ onStartJourney }) {
             </div>
             <div className="flex flex-col">
               <span className="text-2xl font-bold text-white">Interactive</span>
-              <span className="text-xs text-gray-400">Playground & Quiz</span>
+              <span className="text-xs text-gray-400">Quiz System</span>
             </div>
           </motion.div>
         </div>
 
         {/* Interactive Robot Area */}
-        <div className="lg:col-span-5 flex justify-center items-center relative min-h-[350px] md:min-h-[450px]">
+        <div className="lg:col-span-5 flex justify-center items-center relative min-h-[280px] md:min-h-[360px]">
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, type: 'spring' }}
-            className="relative w-72 h-72 md:w-96 md:h-96 animate-float flex justify-center items-center"
+            className="relative w-60 h-60 md:w-76 md:h-76 animate-float flex justify-center items-center"
           >
             {/* Pulsing ring in background */}
             <div className="absolute inset-0 rounded-full bg-emerald-500/10 animate-pulse-ring blur-xl" />
@@ -142,7 +149,7 @@ export default function Hero({ onStartJourney }) {
 
             {/* Glowing Android Robot SVG */}
             <svg
-              className="w-56 h-56 md:w-80 md:h-80 drop-shadow-[0_0_35px_rgba(61,220,132,0.4)] cursor-pointer group"
+              className="w-44 h-44 md:w-68 md:h-68 drop-shadow-[0_0_35px_rgba(61,220,132,0.4)] cursor-pointer group"
               viewBox="0 0 100 100"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -243,7 +250,10 @@ export default function Hero({ onStartJourney }) {
             <div className="absolute bottom-12 left-2 px-3 py-1 bg-purple-500/10 border border-purple-500/20 text-purple-400 text-xs font-mono rounded-full glow-purple">
               Linux v6.1
             </div>
-            <div className="absolute top-1/2 -left-12 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono rounded-full glow-green">
+            <div 
+              onClick={onStartRuntime}
+              className="absolute top-1/2 -left-12 px-3 py-1 bg-purple-500/10 border border-purple-500/20 text-purple-400 text-xs font-mono rounded-full glow-purple hover:scale-105 cursor-pointer transition-transform"
+            >
               ART Engine
             </div>
           </motion.div>

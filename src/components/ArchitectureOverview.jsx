@@ -595,24 +595,24 @@ export default function ArchitectureOverview() {
   };
 
   return (
-    <section id="overview" className="py-20 px-4 md:px-8 border-t border-white/5 bg-[#0C0C0C] relative">
+    <section id="overview" className="py-10 md:py-14 px-4 md:px-8 border-t border-white/5 bg-[#0C0C0C] relative">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
-          <h2 className="text-3xl md:text-5xl font-bold font-sans tracking-tight text-white uppercase">
+        <div className="text-center max-w-3xl mx-auto mb-6 space-y-3">
+          <h2 className="text-2xl md:text-4xl font-bold font-sans tracking-tight text-white uppercase">
             Interactive Architecture Diagram
           </h2>
-          <p className="text-gray-400 text-lg font-light">
+          <p className="text-gray-400 text-sm md:text-base font-light">
             An interactive replication of the classic Android architecture model. Select a process scenario to trace its execution across all layers.
           </p>
         </div>
 
         {/* Scenario selectors */}
-        <div className="flex flex-wrap justify-center gap-3 mb-10">
+        <div className="flex flex-wrap justify-center gap-2 mb-6">
           {scenarios.map((scen) => (
             <button
               key={scen.id}
               onClick={() => setActiveScenarioId(scen.id)}
-              className={`px-5 py-3.5 rounded-xl font-semibold text-sm transition-all hover:scale-105 active:scale-95 ${
+              className={`px-4 py-2.5 rounded-xl font-semibold text-xs transition-all hover:scale-105 active:scale-95 ${
                 activeScenarioId === scen.id
                   ? 'bg-[#3DDC84] text-black shadow-lg shadow-emerald-500/10'
                   : 'glass-card border-white/10 hover:border-white/20 text-gray-300'
@@ -624,7 +624,7 @@ export default function ArchitectureOverview() {
         </div>
 
         {/* Simulator controls */}
-        <div className="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-4 mb-6 p-4 glass-card rounded-xl border-white/10">
+        <div className="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-3 mb-4 p-3 glass-card rounded-xl border-white/10">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse" />
             <span className="text-xs font-mono text-gray-400">
@@ -635,7 +635,7 @@ export default function ArchitectureOverview() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setIsPlaying(!isPlaying)}
-              className={`px-4 py-2 rounded-lg font-bold text-xs flex items-center gap-1.5 transition-all ${
+              className={`px-3 py-1.5 rounded-lg font-bold text-xs flex items-center gap-1.5 transition-all ${
                 isPlaying ? 'bg-amber-500/20 text-amber-400' : 'bg-[#3DDC84]/20 text-[#3DDC84]'
               }`}
             >
@@ -645,13 +645,13 @@ export default function ArchitectureOverview() {
             <button
               onClick={handlePrev}
               disabled={currentStep === -1}
-              className="px-3 py-2 bg-white/5 border border-white/10 text-gray-400 rounded-lg text-xs hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none"
+              className="px-2.5 py-1.5 bg-white/5 border border-white/10 text-gray-400 rounded-lg text-xs hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none"
             >
               Prev
             </button>
             <button
               onClick={handleNext}
-              className="px-4 py-2 bg-white text-black font-bold rounded-lg text-xs hover:bg-gray-200"
+              className="px-3 py-1.5 bg-white text-black font-bold rounded-lg text-xs hover:bg-gray-200"
             >
               {currentStep === activeScenario.steps.length - 1 ? 'Reset' : 'Next Step'}
             </button>
@@ -659,9 +659,9 @@ export default function ArchitectureOverview() {
         </div>
 
         {/* Grid and Details Structure */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch max-w-6xl mx-auto">
           {/* Classic Diagram (Left 8 columns) */}
-          <div className="lg:col-span-8 space-y-5 p-6 glass-card rounded-3xl border-white/5 shadow-2xl bg-black/40 relative flex flex-col justify-between">
+          <div className="lg:col-span-8 space-y-3.5 p-4 glass-card rounded-2xl border-white/5 shadow-2xl bg-black/40 relative flex flex-col justify-between">
             <div className="absolute inset-0 bg-grid-lines rounded-3xl pointer-events-none opacity-40" />
 
             {/* Glowing bus connection track (visualizing signal flow) */}
@@ -669,16 +669,16 @@ export default function ArchitectureOverview() {
 
             {/* 1. APPLICATIONS LAYER */}
             <div 
-              className="layer-container border border-emerald-500/10 rounded-2xl p-4 bg-emerald-500/2 relative transition-colors duration-300 hover:bg-emerald-500/5 cursor-help"
+              className="layer-container border border-emerald-500/10 rounded-xl p-3 pt-5 bg-emerald-500/2 relative transition-colors duration-300 hover:bg-emerald-500/5 cursor-help"
               onMouseEnter={(e) => handleMouseEnterLayer(e, 'applications')}
               onMouseLeave={(e) => handleMouseLeaveLayer(e, 'applications')}
             >
               <span
-                className="absolute top-2 left-4 text-[10px] uppercase font-mono tracking-widest text-emerald-400 font-bold border-b border-dashed border-emerald-500/20"
+                className="absolute top-1 left-3 text-[10px] uppercase font-mono tracking-widest text-emerald-400 font-bold border-b border-dashed border-emerald-500/20"
               >
                 Applications
               </span>
-              <div className="grid grid-cols-4 gap-3 pt-6">
+              <div className="grid grid-cols-4 gap-2 pt-4">
                 {[
                   { id: 'home', name: 'Home' },
                   { id: 'contacts', name: 'Contacts' },
@@ -689,7 +689,7 @@ export default function ArchitectureOverview() {
                     key={p.id}
                     onMouseEnter={(e) => handleMouseEnterComponent(e, p.id, 'applications')}
                     onMouseLeave={(e) => handleMouseLeaveComponent(e, p.id, 'applications')}
-                    className={`p-3 border rounded-xl text-center text-xs font-semibold font-sans transition-all duration-300 relative overflow-hidden cursor-help ${getPillClass(
+                    className={`py-1.5 px-1 border rounded-lg text-center text-xs font-semibold font-sans transition-all duration-300 relative overflow-hidden cursor-help ${getPillClass(
                       p.id,
                       'emerald-400'
                     )}`}
@@ -708,16 +708,16 @@ export default function ArchitectureOverview() {
 
             {/* 2. APPLICATION FRAMEWORK LAYER */}
             <div 
-              className="layer-container border border-cyan-500/10 rounded-2xl p-4 bg-cyan-500/2 relative transition-colors duration-300 hover:bg-cyan-500/5 cursor-help"
+              className="layer-container border border-cyan-500/10 rounded-xl p-3 pt-5 bg-cyan-500/2 relative transition-colors duration-300 hover:bg-cyan-500/5 cursor-help"
               onMouseEnter={(e) => handleMouseEnterLayer(e, 'framework')}
               onMouseLeave={(e) => handleMouseLeaveLayer(e, 'framework')}
             >
               <span
-                className="absolute top-2 left-4 text-[10px] uppercase font-mono tracking-widest text-cyan-400 font-bold border-b border-dashed border-cyan-500/20"
+                className="absolute top-1 left-3 text-[10px] uppercase font-mono tracking-widest text-cyan-400 font-bold border-b border-dashed border-cyan-500/20"
               >
                 Application Framework
               </span>
-              <div className="grid grid-cols-4 gap-3 pt-6">
+              <div className="grid grid-cols-4 gap-2 pt-4">
                 {[
                   { id: 'act_mgr', name: 'Activity Manager' },
                   { id: 'window_mgr', name: 'Window Manager' },
@@ -732,7 +732,7 @@ export default function ArchitectureOverview() {
                     key={p.id}
                     onMouseEnter={(e) => handleMouseEnterComponent(e, p.id, 'framework')}
                     onMouseLeave={(e) => handleMouseLeaveComponent(e, p.id, 'framework')}
-                    className={`p-3 border rounded-xl text-center text-[10px] md:text-xs font-semibold font-sans leading-tight transition-all duration-300 relative overflow-hidden cursor-help ${getPillClass(
+                    className={`py-1.5 px-1 border rounded-lg text-center text-[10px] md:text-xs font-semibold font-sans leading-tight transition-all duration-300 relative overflow-hidden cursor-help ${getPillClass(
                       p.id,
                       'cyan-400'
                     )}`}
@@ -753,16 +753,16 @@ export default function ArchitectureOverview() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
               {/* Libraries (Left column) */}
               <div 
-                className="layer-container md:col-span-8 border border-blue-500/10 rounded-2xl p-4 bg-blue-500/2 relative transition-colors duration-300 hover:bg-blue-500/5 cursor-help"
+                className="layer-container md:col-span-8 border border-blue-500/10 rounded-xl p-3 pt-5 bg-blue-500/2 relative transition-colors duration-300 hover:bg-blue-500/5 cursor-help"
                 onMouseEnter={(e) => handleMouseEnterLayer(e, 'libraries')}
                 onMouseLeave={(e) => handleMouseLeaveLayer(e, 'libraries')}
               >
                 <span
-                  className="absolute top-2 left-4 text-[10px] uppercase font-mono tracking-widest text-blue-400 font-bold border-b border-dashed border-blue-500/20"
+                  className="absolute top-1 left-3 text-[10px] uppercase font-mono tracking-widest text-blue-400 font-bold border-b border-dashed border-blue-500/20"
                 >
                   Libraries
                 </span>
-                <div className="grid grid-cols-3 gap-2.5 pt-6">
+                <div className="grid grid-cols-3 gap-1.5 pt-4">
                   {[
                     { id: 'surf_mgr', name: 'Surface Manager' },
                     { id: 'media_fw', name: 'Media Framework' },
@@ -778,7 +778,7 @@ export default function ArchitectureOverview() {
                       key={p.id}
                       onMouseEnter={(e) => handleMouseEnterComponent(e, p.id, 'libraries')}
                       onMouseLeave={(e) => handleMouseLeaveComponent(e, p.id, 'libraries')}
-                      className={`p-2.5 border rounded-xl text-center text-[10px] font-semibold font-sans leading-tight transition-all duration-300 relative overflow-hidden cursor-help ${getPillClass(
+                      className={`py-1 px-1 border rounded-lg text-center text-[10px] font-semibold font-sans leading-tight transition-all duration-300 relative overflow-hidden cursor-help ${getPillClass(
                         p.id,
                         'blue-400'
                       )}`}
@@ -797,16 +797,16 @@ export default function ArchitectureOverview() {
 
               {/* Android Runtime (Right column) */}
               <div 
-                className="layer-container md:col-span-4 border border-violet-500/10 rounded-2xl p-4 bg-violet-500/2 relative flex flex-col justify-between transition-colors duration-300 hover:bg-violet-500/5 cursor-help"
+                className="layer-container md:col-span-4 border border-violet-500/10 rounded-xl p-3 pt-5 bg-violet-500/2 relative flex flex-col justify-between transition-colors duration-300 hover:bg-violet-500/5 cursor-help"
                 onMouseEnter={(e) => handleMouseEnterLayer(e, 'runtime')}
                 onMouseLeave={(e) => handleMouseLeaveLayer(e, 'runtime')}
               >
                 <span
-                  className="absolute top-2 left-4 text-[10px] uppercase font-mono tracking-widest text-violet-400 font-bold border-b border-dashed border-violet-500/20"
+                  className="absolute top-1 left-3 text-[10px] uppercase font-mono tracking-widest text-violet-400 font-bold border-b border-dashed border-violet-500/20"
                 >
                   Android Runtime
                 </span>
-                <div className="flex flex-col gap-3 pt-6 h-full justify-around">
+                <div className="flex flex-col gap-1.5 pt-4 h-full justify-around">
                   {[
                     { id: 'core_libs', name: 'Core Libraries' },
                     { id: 'art_dvm', name: 'ART / DVM' }
@@ -815,7 +815,7 @@ export default function ArchitectureOverview() {
                       key={p.id}
                       onMouseEnter={(e) => handleMouseEnterComponent(e, p.id, 'runtime')}
                       onMouseLeave={(e) => handleMouseLeaveComponent(e, p.id, 'runtime')}
-                      className={`p-4 border rounded-xl text-center text-xs font-semibold font-sans transition-all duration-300 flex-grow flex items-center justify-center relative overflow-hidden cursor-help ${getPillClass(
+                      className={`py-1.5 px-1 border rounded-lg text-center text-xs font-semibold font-sans transition-all duration-300 flex-grow flex items-center justify-center relative overflow-hidden cursor-help ${getPillClass(
                         p.id,
                         'violet-400'
                       )}`}
@@ -835,16 +835,16 @@ export default function ArchitectureOverview() {
 
             {/* 4. LINUX KERNEL LAYER */}
             <div 
-              className="layer-container border border-pink-500/10 rounded-2xl p-4 bg-pink-500/2 relative transition-colors duration-300 hover:bg-pink-500/5 cursor-help"
+              className="layer-container border border-pink-500/10 rounded-xl p-3 pt-5 bg-pink-500/2 relative transition-colors duration-300 hover:bg-pink-500/5 cursor-help"
               onMouseEnter={(e) => handleMouseEnterLayer(e, 'kernel')}
               onMouseLeave={(e) => handleMouseLeaveLayer(e, 'kernel')}
             >
               <span
-                className="absolute top-2 left-4 text-[10px] uppercase font-mono tracking-widest text-pink-400 font-bold border-b border-dashed border-pink-500/20"
+                className="absolute top-1 left-3 text-[10px] uppercase font-mono tracking-widest text-pink-400 font-bold border-b border-dashed border-pink-500/20"
               >
                 Linux Kernel
               </span>
-              <div className="grid grid-cols-4 gap-3 pt-6">
+              <div className="grid grid-cols-4 gap-2 pt-4">
                 {[
                   { id: 'disp_drvr', name: 'Display Driver' },
                   { id: 'cam_drvr', name: 'Camera Driver' },
@@ -859,7 +859,7 @@ export default function ArchitectureOverview() {
                     key={p.id}
                     onMouseEnter={(e) => handleMouseEnterComponent(e, p.id, 'kernel')}
                     onMouseLeave={(e) => handleMouseLeaveComponent(e, p.id, 'kernel')}
-                    className={`p-3 border rounded-xl text-center text-[10px] md:text-xs font-semibold font-sans leading-tight transition-all duration-300 relative overflow-hidden cursor-help ${getPillClass(
+                    className={`py-1.5 px-1 border rounded-lg text-center text-[10px] md:text-xs font-semibold font-sans leading-tight transition-all duration-300 relative overflow-hidden cursor-help ${getPillClass(
                       p.id,
                       'pink-400'
                     )}`}
@@ -878,7 +878,7 @@ export default function ArchitectureOverview() {
           </div>
 
           {/* Deep Dive Steps Description Panel (Right 4 columns) */}
-          <div className="lg:col-span-4 h-full min-h-[550px]">
+          <div className="lg:col-span-4 h-full min-h-[460px]">
             <AnimatePresence mode="wait">
               {currentStep === -1 ? (
                 <motion.div
@@ -886,17 +886,17 @@ export default function ArchitectureOverview() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="glass-card rounded-2xl p-6 md:p-8 text-left border-white/10 h-full flex flex-col justify-between"
+                  className="glass-card rounded-2xl p-4 md:p-5 text-left border-white/10 h-full flex flex-col justify-between"
                 >
-                  <div className="space-y-4">
-                    <div className="p-3 bg-white/5 border border-white/10 rounded-xl text-[#3DDC84] w-fit">
-                      <Info size={24} />
+                  <div className="space-y-3">
+                    <div className="p-2 bg-white/5 border border-white/10 rounded-xl text-[#3DDC84] w-fit">
+                      <Info size={20} />
                     </div>
-                    <h3 className="text-xl font-bold font-sans text-white uppercase tracking-wide">Flow Overview</h3>
-                    <p className="text-gray-400 text-sm font-light leading-relaxed">
+                    <h3 className="text-lg font-bold font-sans text-white uppercase tracking-wide">Flow Overview</h3>
+                    <p className="text-gray-400 text-xs md:text-sm font-light leading-relaxed">
                       {activeScenario.desc}
                     </p>
-                    <div className="p-4 rounded-xl bg-black/40 border border-white/5 text-xs text-gray-500 leading-relaxed space-y-2">
+                    <div className="p-3 rounded-xl bg-black/40 border border-white/5 text-[11px] text-gray-500 leading-relaxed space-y-1">
                       <span className="font-mono text-[#3DDC84] font-semibold block uppercase tracking-wider">Instructions:</span>
                       <p>Click "Next Step" or "Auto Play" to trace the execution steps. The active components inside the diagram layout will illuminate to map the process pathway.</p>
                     </div>
@@ -909,9 +909,9 @@ export default function ArchitectureOverview() {
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -20 }}
                   transition={{ duration: 0.25 }}
-                  className="glass-card rounded-2xl p-6 md:p-8 text-left border-[#3DDC84]/20 h-full flex flex-col justify-between shadow-2xl relative"
+                  className="glass-card rounded-2xl p-4 md:p-5 text-left border-[#3DDC84]/20 h-full flex flex-col justify-between shadow-2xl relative"
                 >
-                  <div className="space-y-6">
+                  <div className="space-y-4">
                     {/* Step Title Header */}
                     <div>
                       <div className="flex justify-between items-center">
@@ -945,7 +945,7 @@ export default function ArchitectureOverview() {
                     </div>
 
                     {/* Animated Step-Specific Visual Widget */}
-                    <div className="p-4 rounded-xl bg-black/50 border border-white/5 min-h-[120px] flex flex-col justify-center items-center relative overflow-hidden select-none">
+                    <div className="p-3 rounded-xl bg-black/50 border border-white/5 min-h-[90px] flex flex-col justify-center items-center relative overflow-hidden select-none">
                       {/* Typing simulation */}
                       {activeStep.visual === 'typing' && (
                         <div className="text-center font-mono space-y-2">
@@ -1159,12 +1159,12 @@ export default function ArchitectureOverview() {
                     </div>
 
                     {/* Developer code / log trace snippet */}
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-xs font-mono text-gray-500 border-b border-white/5 pb-2">
+                    <div className="space-y-1.5">
+                      <div className="flex items-center gap-2 text-xs font-mono text-gray-500 border-b border-white/5 pb-1.5">
                         <Code size={12} />
                         <span>Code Trace / Config Command</span>
                       </div>
-                      <pre className="p-3 rounded-lg bg-black font-mono text-[9px] text-[#3DDC84] overflow-x-auto leading-relaxed border border-white/5 break-all max-h-[140px] select-all">
+                      <pre className="p-2 rounded-lg bg-black font-mono text-[9px] text-[#3DDC84] overflow-x-auto leading-relaxed border border-white/5 break-all max-h-[90px] select-all">
                         {activeStep.code}
                       </pre>
                     </div>
@@ -1172,13 +1172,13 @@ export default function ArchitectureOverview() {
                     {/* Technical details context */}
                     <div className="space-y-1">
                       <span className="text-[10px] font-mono text-gray-500 uppercase font-semibold">Under the hood</span>
-                      <p className="text-gray-400 font-light text-[11px] leading-relaxed">
+                      <p className="text-gray-400 font-light text-[10px] md:text-[11px] leading-relaxed">
                         {activeStep.details}
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-white/5">
+                  <div className="mt-4 pt-3 border-t border-white/5">
                     <span className="text-[9px] font-mono text-gray-600 block mb-2 uppercase tracking-wider font-semibold">
                       Pipeline Tracing
                     </span>

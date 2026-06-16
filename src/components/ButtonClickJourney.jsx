@@ -353,23 +353,23 @@ export default function ButtonClickJourney() {
   const ActionIcon = activeAction.icon;
 
   return (
-    <section id="journey" className="py-20 px-4 md:px-8 bg-grid-lines border-t border-white/5 relative">
+    <section id="journey" className="py-10 md:py-14 px-4 md:px-8 bg-grid-lines border-t border-white/5 relative">
       {/* Decorative gradients */}
       <div className="absolute top-1/2 left-10 w-80 h-80 bg-purple-500 opacity-[0.02] rounded-full blur-[80px]" />
       <div className="absolute bottom-10 right-10 w-80 h-80 bg-cyan-500 opacity-[0.02] rounded-full blur-[80px]" />
 
       <div className="max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
-          <h2 className="text-3xl md:text-5xl font-bold font-sans tracking-tight text-white uppercase">
+        <div className="text-center max-w-3xl mx-auto mb-6 space-y-3">
+          <h2 className="text-2xl md:text-4xl font-bold font-sans tracking-tight text-white uppercase">
             Action Flow Simulator
           </h2>
-          <p className="text-gray-400 text-lg font-light">
+          <p className="text-gray-400 text-sm md:text-base font-light">
             Select a common action below to trace how data travels through the Android architecture stacks in real-time.
           </p>
         </div>
 
         {/* Action Selectors */}
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
+        <div className="flex flex-wrap justify-center gap-2 mb-6">
           {actions.map((act) => {
             const Icon = act.icon;
             const isActive = activeActionId === act.id;
@@ -377,25 +377,25 @@ export default function ButtonClickJourney() {
               <button
                 key={act.id}
                 onClick={() => setActiveActionId(act.id)}
-                className={`flex items-center gap-3 px-6 py-3.5 rounded-xl font-medium transition-all hover:scale-105 active:scale-95 ${
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs transition-all hover:scale-105 active:scale-95 ${
                   isActive
                     ? 'bg-[#3DDC84] text-black font-semibold shadow-lg shadow-emerald-500/20'
                     : 'glass-card border-white/10 hover:border-white/20 text-gray-300 hover:text-white'
                 }`}
               >
                 <Icon size={18} />
-                <span className="font-sans text-sm md:text-base">{act.name}</span>
+                <span className="font-sans text-xs md:text-sm">{act.name}</span>
               </button>
             );
           })}
         </div>
 
         {/* Core Journey Panel */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Visual Simulation (Left/Center) */}
-          <div className="lg:col-span-7 flex flex-col justify-between glass-card rounded-2xl p-6 border-white/10 relative overflow-hidden min-h-[450px]">
+          <div className="lg:col-span-7 flex flex-col justify-between glass-card rounded-2xl p-4 border-white/10 relative overflow-hidden min-h-[400px]">
             {/* Simulation Header / Controller */}
-            <div className="flex justify-between items-center mb-8">
+            <div className="flex justify-between items-center mb-4">
               <div className="flex items-center gap-2">
                 <div className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse" />
                 <span className="text-xs font-mono text-gray-400 uppercase tracking-widest">
@@ -425,9 +425,9 @@ export default function ButtonClickJourney() {
             </div>
 
             {/* Visual Layers Stack */}
-            <div className="flex flex-col gap-4 relative py-6 flex-grow justify-center">
+            <div className="flex flex-col gap-2 relative py-2 flex-grow justify-center">
               {/* Animated downward flow packet */}
-              <div className="absolute left-[39px] top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#3DDC84] to-[#A855F7] opacity-20" />
+              <div className="absolute left-[29px] top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#3DDC84] to-[#A855F7] opacity-20" />
 
               {activeAction.steps.map((step, idx) => {
                 const isCurrent = idx === currentStep;
@@ -435,20 +435,20 @@ export default function ButtonClickJourney() {
                 const StepIcon = step.icon;
 
                 return (
-                  <div key={idx} className="flex items-center gap-6 relative">
+                  <div key={idx} className="flex items-center gap-4 relative">
                     {/* Layer indicator node */}
                     <div className="relative z-10">
                       <motion.div
                         animate={{
-                          scale: isCurrent ? 1.25 : 1,
+                          scale: isCurrent ? 1.15 : 1,
                           borderColor: isCurrent ? '#3DDC84' : isPassed ? '#A855F7' : 'rgba(255,255,255,0.1)',
                           backgroundColor: isCurrent ? '#3DDC84' : isPassed ? '#1a0b2e' : '#121212'
                         }}
                         transition={{ duration: 0.3 }}
-                        className={`w-12 h-12 rounded-full border-2 flex items-center justify-center`}
+                        className={`w-10 h-10 rounded-full border-2 flex items-center justify-center`}
                       >
                         <StepIcon
-                          size={18}
+                          size={16}
                           className={isCurrent ? 'text-black font-extrabold' : isPassed ? 'text-[#A855F7]' : 'text-gray-500'}
                         />
                       </motion.div>
@@ -466,13 +466,13 @@ export default function ButtonClickJourney() {
                           backgroundColor: isCurrent ? 'rgba(61,220,132,0.08)' : 'rgba(18,18,18,0.4)'
                         }}
                         transition={{ duration: 0.3 }}
-                        className={`p-4 rounded-xl border text-left flex justify-between items-center`}
+                        className={`py-2 px-3.5 rounded-xl border text-left flex justify-between items-center`}
                       >
                         <div>
-                          <span className={`text-xs uppercase font-mono tracking-wider font-semibold ${isCurrent ? 'text-[#3DDC84]' : 'text-gray-500'}`}>
+                          <span className={`text-[10px] uppercase font-mono tracking-wider font-semibold ${isCurrent ? 'text-[#3DDC84]' : 'text-gray-500'}`}>
                             {step.layer}
                           </span>
-                          <h4 className={`text-base font-semibold font-sans mt-0.5 ${isCurrent ? 'text-white' : 'text-gray-400'}`}>
+                          <h4 className={`text-sm font-semibold font-sans mt-0.5 ${isCurrent ? 'text-white' : 'text-gray-400'}`}>
                             {step.title}
                           </h4>
                         </div>
@@ -494,13 +494,13 @@ export default function ButtonClickJourney() {
             </div>
 
             {/* Stepper Controllers */}
-            <div className="flex justify-between items-center pt-6 border-t border-white/5 mt-6">
+            <div className="flex justify-between items-center pt-4 border-t border-white/5 mt-4">
               <button
                 onClick={handlePrev}
                 disabled={currentStep === 0}
-                className="flex items-center gap-2 text-sm font-semibold px-4 py-2.5 rounded-lg border border-white/10 hover:bg-white/5 active:scale-95 disabled:opacity-40 disabled:pointer-events-none"
+                className="flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg border border-white/10 hover:bg-white/5 active:scale-95 disabled:opacity-40 disabled:pointer-events-none"
               >
-                <ArrowLeft size={16} />
+                <ArrowLeft size={14} />
                 Prev Layer
               </button>
               <span className="text-xs font-mono text-gray-400">
@@ -509,10 +509,10 @@ export default function ButtonClickJourney() {
               <button
                 onClick={handleNext}
                 disabled={currentStep === totalSteps - 1}
-                className="flex items-center gap-2 text-sm font-semibold px-4 py-2.5 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 active:scale-95 disabled:opacity-40 disabled:pointer-events-none text-white"
+                className="flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 active:scale-95 disabled:opacity-40 disabled:pointer-events-none text-white"
               >
                 Next Layer
-                <ArrowRight size={16} />
+                <ArrowRight size={14} />
               </button>
             </div>
           </div>
@@ -526,26 +526,26 @@ export default function ButtonClickJourney() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -15 }}
                 transition={{ duration: 0.25 }}
-                className="glass-card rounded-2xl p-6 md:p-8 text-left border-purple-500/20 shadow-xl h-full flex flex-col justify-between"
+                className="glass-card rounded-2xl p-4 md:p-5 text-left border-purple-500/20 shadow-xl h-full flex flex-col justify-between"
               >
-                <div className="space-y-6">
+                <div className="space-y-4">
                   {/* Step details header */}
                   <div>
-                    <span className="text-xs uppercase font-mono font-semibold text-[#A855F7] tracking-widest">
+                    <span className="text-[10px] uppercase font-mono font-semibold text-[#A855F7] tracking-widest">
                       Step {currentStep + 1} Spec Detail
                     </span>
-                    <h3 className="text-2xl font-bold font-sans text-white mt-1">
+                    <h3 className="text-xl font-bold font-sans text-white mt-1">
                       {activeAction.steps[currentStep].title}
                     </h3>
                   </div>
 
                   {/* Main Description */}
-                  <p className="text-gray-300 font-light leading-relaxed text-sm md:text-base">
+                  <p className="text-gray-300 font-light leading-relaxed text-xs md:text-sm">
                     {activeAction.steps[currentStep].desc}
                   </p>
 
                   {/* Tech animation showcase block */}
-                  <div className="p-4 rounded-xl bg-black/40 border border-white/5 flex items-center justify-center relative overflow-hidden min-h-[140px]">
+                  <div className="p-3 rounded-xl bg-black/40 border border-white/5 flex items-center justify-center relative overflow-hidden min-h-[90px]">
                     <div className="absolute top-2 right-2 flex gap-1">
                       <div className="w-1.5 h-1.5 rounded-full bg-white/10" />
                       <div className="w-1.5 h-1.5 rounded-full bg-white/10" />
@@ -681,11 +681,11 @@ export default function ButtonClickJourney() {
                 </div>
 
                 {/* Live Console Output Log */}
-                <div className="mt-8">
-                  <span className="text-xs uppercase font-mono tracking-widest text-gray-500 font-semibold mb-2 block">
+                <div className="mt-4">
+                  <span className="text-[10px] uppercase font-mono tracking-widest text-gray-500 font-semibold mb-1.5 block">
                     Android System Log (Logcat)
                   </span>
-                  <div className="p-3.5 rounded-lg bg-black font-mono text-xs text-gray-400 border border-white/5 break-all select-all">
+                  <div className="p-2.5 rounded-lg bg-black font-mono text-xs text-gray-400 border border-white/5 break-all select-all">
                     <span className="text-[#3DDC84] font-bold">D/AndroidSystem: </span>
                     {activeAction.steps[currentStep].log}
                   </div>

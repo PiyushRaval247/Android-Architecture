@@ -69,25 +69,25 @@ export default function Summary() {
   const NodeIcon = activeNode.icon;
 
   return (
-    <section id="summary" className="py-20 px-4 md:px-8 bg-grid-lines border-t border-white/5 relative">
+    <section id="summary" className="py-10 md:py-14 px-4 md:px-8 bg-grid-lines border-t border-white/5 relative">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <h2 className="text-3xl md:text-5xl font-bold font-sans tracking-tight text-white uppercase">
+        <div className="text-center max-w-3xl mx-auto mb-8 space-y-2">
+          <h2 className="text-2xl md:text-4xl font-bold font-sans tracking-tight text-white uppercase">
             System Summary
           </h2>
-          <p className="text-gray-400 text-lg font-light">
+          <p className="text-gray-400 text-sm md:text-base font-light">
             Review the complete data loop. Click on any stage in the flow pipeline to see its key responsibilities in the system.
           </p>
         </div>
 
         {/* Interactive SVG Flow Pipeline */}
-        <div className="max-w-5xl mx-auto glass-card rounded-2xl p-8 border-white/10 mb-12 relative overflow-hidden">
+        <div className="max-w-5xl mx-auto glass-card rounded-2xl p-5 border-white/10 mb-6 relative overflow-hidden">
           {/* Background decoration */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[60px] bg-gradient-to-r from-emerald-500/5 to-rose-500/5 blur-xl pointer-events-none" />
 
           {/* SVG Pipeline */}
-          <div className="relative w-full flex flex-col md:flex-row justify-between items-center gap-8 md:gap-4 py-8">
+          <div className="relative w-full flex flex-col md:flex-row justify-between items-center gap-8 md:gap-4 py-4">
             {/* SVG Connecting Path line (Desktop only) */}
             <svg className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-2 w-full hidden md:block pointer-events-none" viewBox="0 0 800 10" fill="none">
               <path d="M 10 5 Q 400 5 790 5" stroke="rgba(255,255,255,0.08)" strokeWidth="4" strokeLinecap="round" />
@@ -114,7 +114,7 @@ export default function Summary() {
                     whileHover={{ scale: 1.15 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={() => setActiveNodeId(node.id)}
-                    className="w-14 h-14 rounded-full border-2 flex items-center justify-center transition-all shadow-lg select-none"
+                    className="w-11 h-11 rounded-full border-2 flex items-center justify-center transition-all shadow-lg select-none"
                     style={{
                       borderColor: isActive ? node.color : 'rgba(255,255,255,0.1)',
                       backgroundColor: isActive ? `${node.color}15` : '#121212',
@@ -122,7 +122,7 @@ export default function Summary() {
                     }}
                   >
                     <Icon
-                      size={20}
+                      size={18}
                       style={{ color: isActive ? node.color : '#6B7280' }}
                     />
                   </motion.button>
@@ -147,11 +147,11 @@ export default function Summary() {
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.25 }}
-            className="glass-card rounded-2xl p-6 md:p-8 text-center border-white/10 shadow-xl"
+            className="glass-card rounded-2xl p-5 text-center border-white/10 shadow-xl"
           >
-            <div className="flex flex-col items-center gap-4">
+            <div className="flex flex-col items-center gap-3">
               <div
-                className="p-4 rounded-full border"
+                className="p-3 rounded-full border"
                 style={{
                   borderColor: `${activeNode.color}30`,
                   backgroundColor: `${activeNode.color}10`,
@@ -159,11 +159,11 @@ export default function Summary() {
                   boxShadow: `0 0 20px ${activeNode.color}15`
                 }}
               >
-                <NodeIcon size={32} />
+                <NodeIcon size={24} />
               </div>
               <div>
-                <h3 className="text-xl font-bold font-sans text-white">{activeNode.name}</h3>
-                <p className="text-gray-400 text-sm font-light mt-2 max-w-md leading-relaxed mx-auto">
+                <h3 className="text-lg font-bold font-sans text-white">{activeNode.name}</h3>
+                <p className="text-gray-400 text-xs md:text-sm font-light mt-2 max-w-md leading-relaxed mx-auto">
                   {activeNode.desc}
                 </p>
               </div>

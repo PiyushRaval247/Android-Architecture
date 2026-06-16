@@ -172,18 +172,18 @@ export default function DeviceSimulator() {
   };
 
   return (
-    <section id="simulator" className="py-20 px-4 md:px-8 border-t border-white/5 bg-[#0A0A0A] relative">
+    <section id="simulator" className="py-10 md:py-14 px-4 md:px-8 border-t border-white/5 bg-[#0A0A0A] relative">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <h2 className="text-3xl md:text-5xl font-bold font-sans tracking-tight text-white uppercase">
+        <div className="text-center max-w-3xl mx-auto mb-8 space-y-2">
+          <h2 className="text-2xl md:text-4xl font-bold font-sans tracking-tight text-white uppercase">
             Device Simulator
           </h2>
-          <p className="text-gray-400 text-lg font-light">
+          <p className="text-gray-400 text-sm md:text-base font-light">
             Interact with the virtual Android device. Select an app, perform actions, and watch how system services, HAL, and Kernel drivers react in real time.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           {/* Virtual Phone (Left Column) */}
           <div className="lg:col-span-6 flex justify-center">
             {/* Phone Chassis */}
@@ -592,29 +592,29 @@ export default function DeviceSimulator() {
           </div>
 
           {/* System Register Console (Right Column) */}
-          <div className="lg:col-span-6 text-left flex flex-col justify-between h-full min-h-[450px]">
-            <div className="glass-card rounded-2xl p-6 md:p-8 border-emerald-500/20 shadow-xl flex-grow flex flex-col justify-between">
+          <div className="lg:col-span-6 text-left flex flex-col justify-between h-full min-h-[400px]">
+            <div className="glass-card rounded-2xl p-4 md:p-5 border-emerald-500/20 shadow-xl flex-grow flex flex-col justify-between">
               <div>
-                <div className="flex items-center gap-3 mb-6">
+                <div className="flex items-center gap-3 mb-4">
                   <div className="p-2 bg-emerald-500/10 border border-emerald-500/20 text-[#3DDC84] rounded-lg glow-green">
-                    <Cpu size={20} />
+                    <Cpu size={18} />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold font-sans text-white">System Registers</h3>
+                    <h3 className="text-lg font-bold font-sans text-white">System Registers</h3>
                     <p className="text-xs text-gray-400 font-mono mt-0.5">HAL Daemons & Binder Logs</p>
                   </div>
                 </div>
 
-                <p className="text-gray-300 text-sm font-light leading-relaxed mb-6">
+                <p className="text-gray-300 text-xs md:text-sm font-light leading-relaxed mb-4">
                   Every user tap executes specific procedures inside the runtime layers. When you launch a browser, map, or camera on the left, check the system terminal logs to see details about native IPC binders, driver allocations, and file access steps.
                 </p>
               </div>
 
               {/* Tabs selector */}
-              <div className="flex gap-2 border-b border-white/10 mb-4 pb-2">
+              <div className="flex gap-2 border-b border-white/10 mb-3 pb-1.5">
                 <button
                   onClick={() => setActiveTab('logcat')}
-                  className={`px-4 py-1.5 rounded-lg text-xs font-semibold font-sans transition-all ${
+                  className={`px-3 py-1 rounded-lg text-xs font-semibold font-sans transition-all ${
                     activeTab === 'logcat'
                       ? 'bg-emerald-500/15 text-[#3DDC84] border border-emerald-500/20'
                       : 'text-gray-400 hover:text-white'
@@ -624,7 +624,7 @@ export default function DeviceSimulator() {
                 </button>
                 <button
                   onClick={() => setActiveTab('stack')}
-                  className={`px-4 py-1.5 rounded-lg text-xs font-semibold font-sans transition-all ${
+                  className={`px-3 py-1 rounded-lg text-xs font-semibold font-sans transition-all ${
                     activeTab === 'stack'
                       ? 'bg-emerald-500/15 text-[#3DDC84] border border-emerald-500/20'
                       : 'text-gray-400 hover:text-white'
@@ -636,11 +636,11 @@ export default function DeviceSimulator() {
 
               {/* Tab Content */}
               {activeTab === 'logcat' ? (
-                <div className="space-y-3">
+                <div className="space-y-2">
                   <span className="text-[10px] uppercase font-mono tracking-widest text-gray-500 font-semibold block">
                     Android OS Console (Logcat)
                   </span>
-                  <div className="p-4 rounded-xl bg-black border border-white/5 font-mono text-xs text-gray-400 space-y-2 select-text min-h-[220px] flex flex-col justify-end">
+                  <div className="p-3 rounded-xl bg-black border border-white/5 font-mono text-xs text-gray-400 space-y-1.5 select-text min-h-[180px] flex flex-col justify-end">
                     {consoleLogs.map((log, idx) => (
                       <div key={idx} className="break-all">
                         <span className="text-blue-400">&gt; </span>
@@ -650,18 +650,18 @@ export default function DeviceSimulator() {
                   </div>
                 </div>
               ) : (
-                <div className="min-h-[220px] p-4 rounded-xl bg-black border border-white/5 flex flex-col justify-center">
+                <div className="min-h-[180px] p-3 rounded-xl bg-black border border-white/5 flex flex-col justify-center">
                   {activeApp === null ? (
-                    <div className="text-center text-gray-500 text-xs py-10 font-sans">
+                    <div className="text-center text-gray-500 text-xs py-6 font-sans">
                       <p>💤 System Idle</p>
                       <p className="text-[10px] mt-1 text-gray-600">Tap an app on the smartphone mockup to inspect its JNI call stack layers.</p>
                     </div>
                   ) : (
-                    <div className="space-y-4 py-2">
+                    <div className="space-y-3 py-1.5">
                       <span className="text-[10px] uppercase font-mono tracking-widest text-[#3DDC84] font-bold block mb-1">
                         Active App Stack: com.android.{activeApp}
                       </span>
-                      <div className="relative pl-6 border-l-2 border-emerald-500/20 space-y-4">
+                      <div className="relative pl-6 border-l-2 border-emerald-500/20 space-y-3">
                         {getAppStackLayers(activeApp).map((layer, idx) => (
                           <motion.div
                             key={layer.name}
